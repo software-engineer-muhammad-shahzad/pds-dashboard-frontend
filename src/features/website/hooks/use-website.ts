@@ -18,7 +18,11 @@ function setState(next: State) {
 
 async function refresh() {
   try {
-    setState({ data: { ...seed, ...(await repository.loadSaved()) }, status: "ready" });
+    const data = { ...seed };
+    for (const [key, saved] of Object.entries(await repository.loadSaved())) {
+      data[key] = Array.isArray(saved) ? saved : { ...seed[key], ...saved };
+    }
+    setState({ data, status: "ready" });
   } catch {
     setState({ data: seed, status: "error" });
   }

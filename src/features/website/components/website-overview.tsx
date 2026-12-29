@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { useWebsite } from "../hooks/use-website";
-import { sections } from "../schema";
+import { findSection, sectionGroups } from "../schema";
 import { toPlain } from "../utils";
 
 export function WebsiteOverview() {
@@ -37,19 +37,27 @@ export function WebsiteOverview() {
         {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
       </div>
       {status === "error" && <p role="alert" className="card p-5 text-red-600">Could not read saved changes.</p>}
-      <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {sections.map((section) => (
-          <li key={section.key}>
-            <Link href={`/website/${section.key}`} className="card card-hover block h-full p-5">
-              <h2 className="text-lg font-bold">{section.label}</h2>
-              <p className="mt-1 text-sm text-muted">{section.description}</p>
-              <p className="mt-3 text-sm font-semibold text-link">
-                {section.kind === "collection" ? `${(data[section.key] as unknown[]).length} items` : "Edit"} →
-              </p>
-            </Link>
-          </li>
-        ))}
-      </ul>
+      {sectionGroups.map((group) => (
+        <section key={group.title} className="space-y-3 pt-4">
+          <h2 className="text-2xl font-bold">{group.title}</h2>
+          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {group.keys.map((key) => {
+              const section = findSection(key)!;
+              return (
+                <li key={key}>
+                  <Link href={`/website/${key}`} className="card card-hover block h-full p-5">
+                    <h3 className="font-display text-lg font-bold">{section.label}</h3>
+                    <p className="mt-1 text-sm text-muted">{section.description}</p>
+                    <p className="mt-3 text-sm font-semibold text-link">
+                      {section.kind === "collection" ? `${(data[key] as unknown[]).length} items` : "Edit"} →
+                    </p>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      ))}
     </div>
   );
 }

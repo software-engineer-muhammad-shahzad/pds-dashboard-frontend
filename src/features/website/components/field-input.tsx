@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
-import { BlobImage } from "@/features/content";
+import { BlobImage } from "@/shared/components/blob-image";
 import type { Entry, Field, SimpleField, Value } from "../types";
 import { emptyEntry } from "../utils";
 
@@ -91,6 +91,12 @@ export function FieldInput({ field, value, onChange }: Props<Field>) {
   const rows = (value as Entry[]) ?? [];
   const update = (index: number, row: Entry) => onChange(rows.map((old, i) => (i === index ? row : old)));
 
+  function move(index: number, by: number) {
+    const next = [...rows];
+    [next[index], next[index + by]] = [next[index + by], next[index]];
+    onChange(next);
+  }
+
   return (
     <fieldset className="space-y-3">
       <legend className="mb-2 font-semibold">{field.label}</legend>
@@ -99,9 +105,13 @@ export function FieldInput({ field, value, onChange }: Props<Field>) {
           {field.fields.map((sub) => (
             <SimpleInput key={sub.name} field={sub} value={row[sub.name]} onChange={(next) => update(index, { ...row, [sub.name]: next })} />
           ))}
-          <button type="button" className={`${small} text-red-600`} onClick={() => onChange(rows.filter((_, i) => i !== index))}>
-            Remove this one
-          </button>
+          <div className="flex flex-wrap gap-2">
+            <button type="button" className={small} disabled={index === 0} onClick={() => move(index, -1)} aria-label={`Move row ${index + 1} up`}>↑</button>
+            <button type="button" className={small} disabled={index === rows.length - 1} onClick={() => move(index, 1)} aria-label={`Move row ${index + 1} down`}>↓</button>
+            <button type="button" className={`${small} text-red-600`} onClick={() => onChange(rows.filter((_, i) => i !== index))}>
+              Remove this one
+            </button>
+          </div>
         </div>
       ))}
       <button type="button" className={small} onClick={() => onChange([...rows, emptyEntry(field.fields)])}>

@@ -11,6 +11,9 @@ import { EntryForm } from "./entry-form";
 
 const small = "cursor-pointer rounded-full border border-border px-3 py-1.5 text-sm font-semibold hover:bg-background disabled:cursor-default disabled:opacity-40";
 
+// Parts of the home page that are edited in their own sections.
+const alsoOnHome = ["industries", "services", "approach", "steps", "cta"];
+
 export function SectionView({ sectionKey }: { sectionKey: string }) {
   const { data, status } = useWebsite();
   const [deleting, setDeleting] = useState<Item | null>(null);
@@ -28,6 +31,20 @@ export function SectionView({ sectionKey }: { sectionKey: string }) {
       <div className="space-y-4">
         {back}
         <h2 className="text-2xl font-bold">{section.label}</h2>
+        {section.key === "home" && (
+          <nav aria-label="Also on the home page" className="card mx-auto max-w-3xl p-5">
+            <p className="mb-3 text-sm text-muted">The home page also shows these. Edit them here:</p>
+            <ul className="flex flex-wrap gap-2">
+              {alsoOnHome.map((key) => (
+                <li key={key}>
+                  <Link href={`/website/${key}`} className={`${small} block text-link`}>
+                    {findSection(key)?.label} →
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
         <EntryForm
           key={section.key}
           fields={section.fields}

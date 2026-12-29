@@ -9,10 +9,10 @@ export default function DashboardPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Content overview"
-        title="Your content,"
+        eyebrow="Overview"
+        title="Your website,"
         accent="at a glance."
-        description="Track what has been uploaded and jump back into recent work."
+        description="See what is on your website and jump straight to editing it."
       />
       <PageBody>
         <DashboardOverview />

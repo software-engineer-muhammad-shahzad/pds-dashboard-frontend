@@ -5,10 +5,7 @@ import { Suspense, type ReactNode } from "react";
 
 function sectionName(pathname: string) {
   if (pathname === "/dashboard") return "Dashboard";
-  if (pathname.startsWith("/website")) return "Website";
-  if (pathname === "/content") return "All content";
-  if (pathname === "/content/new") return "Upload content";
-  if (pathname.endsWith("/edit")) return "Edit content";
+  if (pathname.startsWith("/website")) return "Website management";
   return "Admin";
 }
 

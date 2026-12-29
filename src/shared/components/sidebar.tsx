@@ -24,7 +24,7 @@ export function Sidebar({ footer, onNavigate }: Props) {
         </Suspense>
       </nav>
 
-      <div className="mt-auto border-t border-white/10 pt-3">
+      <div className="mt-auto shrink-0 border-t border-white/10 pt-3">
         {footer}
       </div>
     </div>
